@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7faff;
+  --surface: #ffffff;
+  --surface-muted: #eef6ff;
+  --text: #10243e;
+  --text-muted: #4b607a;
+  --primary: #075ee6;
+  --primary-dark: #0646a8;
+  --accent: #06b6d4;
+  --border: #cbdcf1;
+  --focus: #ffb000;
+  --good: #117a48;
+  --unstable: #9a5a00;
+  --poor: #b42318;
+  --unknown: #526277;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  translate: 0 -200%;
+  border-radius: 0.5rem;
+  background: var(--text);
+  color: white;
+  padding: 0.75rem 1rem;
+}
+
+.skip-link:focus {
+  translate: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
